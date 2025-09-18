@@ -1,0 +1,1240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow>
+  <name>main</name>
+  <name_sync_with_filename>Y</name_sync_with_filename>
+  <description/>
+  <extended_description/>
+  <workflow_version/>
+  <workflow_status>0</workflow_status>
+  <created_user>-</created_user>
+  <created_date>2025/09/04 11:55:39.223</created_date>
+  <modified_user>-</modified_user>
+  <modified_date>2025/09/04 11:55:39.223</modified_date>
+  <parameters>
+    <parameter>
+      <name>PARAM_ANO</name>
+      <default_value>2019</default_value>
+      <description>Año de la descarga</description>
+    </parameter>
+    <parameter>
+      <name>PARAM_DIA</name>
+      <default_value>28</default_value>
+      <description>Día de la descarga</description>
+    </parameter>
+    <parameter>
+      <name>PARAM_MES</name>
+      <default_value>6</default_value>
+      <description>Mes de la descarga</description>
+    </parameter>
+    <parameter>
+      <name>PARAM_SIGNATURA</name>
+      <default_value/>
+      <description>Signatura de la descarga</description>
+    </parameter>
+  </parameters>
+  <actions>
+    <action>
+      <name>Start</name>
+      <description/>
+      <type>SPECIAL</type>
+      <attributes/>
+      <DayOfMonth>1</DayOfMonth>
+      <doNotWaitOnFirstExecution>N</doNotWaitOnFirstExecution>
+      <hour>12</hour>
+      <intervalMinutes>60</intervalMinutes>
+      <intervalSeconds>0</intervalSeconds>
+      <minutes>0</minutes>
+      <repeat>N</repeat>
+      <schedulerType>0</schedulerType>
+      <weekDay>1</weekDay>
+      <parallel>N</parallel>
+      <xloc>64</xloc>
+      <yloc>208</yloc>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>Settings</name>
+      <description/>
+      <type>SET_VARIABLES</type>
+      <attributes/>
+      <fields>
+        <field>
+          <variable_name>URL_01</variable_name>
+          <variable_type>ROOT_WORKFLOW</variable_type>
+          <variable_value>https://www3.gobiernodecanarias.org/aplicaciones/intur/extraccion/exportacion_plazas_alojativos.php?dia=${PARAM_DIA}&amp;mes=${PARAM_MES}&amp;ano=${PARAM_ANO}&amp;signatura=${PARAM_SIGNATURA}</variable_value>
+        </field>
+        <field>
+          <variable_name>SCHEMA</variable_name>
+          <variable_type>ROOT_WORKFLOW</variable_type>
+          <variable_value>public</variable_value>
+        </field>
+        <field>
+          <variable_name>TABLE</variable_name>
+          <variable_type>ROOT_WORKFLOW</variable_type>
+          <variable_value>alojamientos</variable_value>
+        </field>
+        <field>
+          <variable_name>FICHERO</variable_name>
+          <variable_type>JVM</variable_type>
+          <variable_value>${PROJECT_HOME}/resultado.csv</variable_value>
+        </field>
+      </fields>
+      <file_variable_type>CURRENT_WORKFLOW</file_variable_type>
+      <replacevars>Y</replacevars>
+      <parallel>N</parallel>
+      <xloc>480</xloc>
+      <yloc>208</yloc>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>Check params</name>
+      <description/>
+      <type>EVAL</type>
+      <attributes/>
+      <script>// Obtener las variables del entorno
+var dia = parent_workflow.getVariable("PARAM_DIA", null);
+var mes = parent_workflow.getVariable("PARAM_MES", null);
+var ano = parent_workflow.getVariable("PARAM_ANO", null);
+
+// Validar que las variables existan
+if (dia == null || mes == null || ano == null) {
+  parent_workflow.logError("Faltan una o más variables: PARAM_DIA, PARAM_MES, PARAM_ANO");
+  false;
+  //setResult(false);
+  //return;
+} else {
+  // Justificar con ceros a la izquierda
+  var diaInt = parseInt(dia, 10);
+  var mesInt = parseInt(mes, 10);
+  var anoInt = parseInt(ano, 10);
+
+  // Verificación básica de fecha
+  var fechaStr = anoInt + "-" + String(mesInt).padStart(2, "0") + "-" + String(diaInt).padStart(2, "0");
+  var fecha = new Date(fechaStr);
+
+  // Comprobar si es una fecha válida
+  if (isNaN(fecha.getTime())) {
+    //parent_workflow.logError("Fecha inválida: " + fechaStr);
+    //console.print("Fecha inválida: " + fechaStr);
+    false;
+    //setResult(false);
+    //return;
+  } else {
+    // Justificar PARAM_DIA y PARAM_MES con ceros a la izquierda y actualizar las variables
+    parent_workflow.setVariable("PARAM_DIA", String(diaInt).padStart(2, "0"));
+    parent_workflow.setVariable("PARAM_MES", String(mesInt).padStart(2, "0"));
+
+    //parent_workflow.logBasic("Fecha válida: " + fechaStr);
+    //console.print("Fecha válida: " + fechaStr);
+    //parent_workflow.logBasic("Variables actualizadas: PARAM_DIA=" + getVariable("PARAM_DIA", "") + ", PARAM_MES=" + getVariable("PARAM_MES", ""));
+    //console.print("Variables actualizadas: PARAM_DIA=" + getVariable("PARAM_DIA", "") + ", PARAM_MES=" + getVariable("PARAM_MES", ""));
+
+    // Resultado OK
+    //setResult(true);
+    true;
+  }
+}
+
+</script>
+      <parallel>N</parallel>
+      <xloc>336</xloc>
+      <yloc>208</yloc>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>Descarga datos</name>
+      <description/>
+      <type>HTTP</type>
+      <attributes/>
+      <addfilenameresult>Y</addfilenameresult>
+      <date_time_added>N</date_time_added>
+      <file_appended>N</file_appended>
+      <headers>
+</headers>
+      <ignore_ssl>Y</ignore_ssl>
+      <password>Encrypted </password>
+      <run_every_row>N</run_every_row>
+      <targetfilename>${FICHERO}</targetfilename>
+      <url>${URL_01}</url>
+      <parallel>N</parallel>
+      <xloc>752</xloc>
+      <yloc>208</yloc>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>Success</name>
+      <description/>
+      <type>SUCCESS</type>
+      <attributes/>
+      <parallel>N</parallel>
+      <xloc>1808</xloc>
+      <yloc>208</yloc>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>Crea tablas</name>
+      <description/>
+      <type>SQL</type>
+      <attributes/>
+      <connection>datos</connection>
+      <sendOneStatement>N</sendOneStatement>
+      <sql>DROP TABLE IF EXISTS ${SCHEMA}.${TABLE};
+CREATE TABLE ${SCHEMA}.${TABLE}(
+	-- valido boolean DEFAULT true,
+	n_codificacionRegistral varchar(50),
+	fechainscripcion date,
+	numero_Inscripcion varchar(50),
+	fechaAlta date,
+	fechaBaja date,
+	tipoEstablecimiento varchar(50),
+	nif_dni varchar(50),
+	razonSocial varchar(120),
+	nTitulares int4,
+	porcentajeTitularidad int4,
+	denominacion varchar(120),
+	cadenaHotelera boolean,
+	categoria varchar(50),
+	unidadesCategoria varchar(50),
+	totalPlazas int4,
+	totalUnidadesAlojativas int4,
+	periodoExplotacionAnual int4,
+	direccionWeb varchar(120),
+	direccionEstablecimiento varchar(120),
+	municipio varchar(50),
+	codigopostal varchar(50),
+	provincia varchar(50)
+);
+
+DROP TABLE IF EXISTS ${SCHEMA}.${TABLE}_ERRORES;
+CREATE TABLE ${SCHEMA}.${TABLE}_ERRORES(
+	err_num int4,
+	err_desc varchar(250),
+	err_fieldname varchar(50),
+	err_code varchar(20),
+	n_codificacionRegistral varchar(50),
+	fechainscripcion varchar(50),
+	numero_Inscripcion varchar(50),
+	fechaAlta varchar(50),
+	fechaBaja varchar(50),
+	tipoEstablecimiento varchar(50),
+	nif_dni varchar(50),
+	razonSocial varchar(120),
+	nTitulares varchar(50),
+	porcentajeTitularidad varchar(50),
+	denominacion varchar(120),
+	cadenaHotelera varchar(50),
+	categoria varchar(50),
+	unidadesCategoria varchar(50),
+	totalPlazas varchar(50),
+	totalUnidadesAlojativas varchar(50),
+	periodoExplotacionAnual varchar(50),
+	direccionWeb varchar(50),
+	direccionEstablecimiento varchar(120),
+	municipio varchar(120),
+	codigopostal varchar(50),
+	provincia varchar(50)
+);
+
+DROP TABLE IF EXISTS ${SCHEMA}.municipios;
+CREATE TABLE ${SCHEMA}.municipios(
+	municipio varchar(80) NOT NULL,
+	provincia varchar(80) NOT NULL,
+	isla varchar(80) NOT NULL
+);
+</sql>
+      <sqlfromfile>N</sqlfromfile>
+      <useVariableSubstitution>Y</useVariableSubstitution>
+      <parallel>N</parallel>
+      <xloc>608</xloc>
+      <yloc>208</yloc>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>main.hpl</name>
+      <description/>
+      <type>PIPELINE</type>
+      <attributes/>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <clear_files>N</clear_files>
+      <clear_rows>N</clear_rows>
+      <create_parent_folder>N</create_parent_folder>
+      <exec_per_row>N</exec_per_row>
+      <filename>${PROJECT_HOME}/main.hpl</filename>
+      <loglevel>Basic</loglevel>
+      <parameters>
+        <parameter>
+          <name>FICHERO</name>
+          <value>${FICHERO}</value>
+        </parameter>
+        <parameter>
+          <name>SCHEMA</name>
+          <value>${SCHEMA}</value>
+        </parameter>
+        <parameter>
+          <name>TABLE</name>
+          <value>${TABLE}</value>
+        </parameter>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+      <params_from_previous>N</params_from_previous>
+      <run_configuration>local</run_configuration>
+      <set_append_logfile>N</set_append_logfile>
+      <set_logfile>N</set_logfile>
+      <wait_until_finished>Y</wait_until_finished>
+      <parallel>N</parallel>
+      <xloc>896</xloc>
+      <yloc>208</yloc>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>Debug params</name>
+      <description/>
+      <type>WRITE_TO_LOG</type>
+      <attributes/>
+      <loglevel>Basic</loglevel>
+      <logmessage>DBNAME="${DBNAME}"
+DBHOST="${DBHOST}"
+DBPORT="${DBPORT}"
+</logmessage>
+      <logsubject>INFO-PARAMS</logsubject>
+      <parallel>N</parallel>
+      <xloc>192</xloc>
+      <yloc>208</yloc>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>Elimina incorrectos</name>
+      <description/>
+      <type>SQL</type>
+      <attributes/>
+      <connection>datos</connection>
+      <sendOneStatement>N</sendOneStatement>
+      <sql>-- Movemos los registros incorrectos desde la tabla de datos a la de errores.
+-- Usando CTE
+
+
+-- Signaturas incorrectas
+WITH fallidos AS (
+    DELETE FROM ${SCHEMA}.${TABLE}
+	WHERE SUBSTRING(n_codificacionregistral FROM ' ([^ ]+)$') !~ '^(?:[A-Z]{1,2}-\d{2}-\d|V)-\d{7}$'
+    RETURNING * ) INSERT INTO ${SCHEMA}.${TABLE}_ERRORES(
+	err_num,
+	err_desc,
+	err_fieldname,
+	err_code,
+	n_codificacionRegistral,
+	fechainscripcion,
+	numero_Inscripcion,
+	fechaAlta,
+	fechaBaja,
+	tipoEstablecimiento,
+	nif_dni,
+	razonSocial,
+	nTitulares,
+	porcentajeTitularidad,
+	denominacion,
+	cadenaHotelera,
+	categoria,
+	unidadesCategoria,
+	totalPlazas,
+	totalUnidadesAlojativas,
+	periodoExplotacionAnual,
+	direccionWeb,
+	direccionEstablecimiento,
+	municipio,
+	codigopostal,
+	provincia
+) SELECT 
+	row_number() OVER (ORDER BY NULL) AS err_num,
+	'Error: Signatura incorrecta en "' || n_codificacionRegistral || '"' AS err_desc,
+	'n_codificacionRegistral' AS err_fieldname,
+	100 AS err_code,
+	n_codificacionRegistral,
+	fechainscripcion,
+	numero_Inscripcion,
+	fechaAlta,
+	fechaBaja,
+	tipoEstablecimiento,
+	nif_dni,
+	razonSocial,
+	nTitulares,
+	porcentajeTitularidad,
+	denominacion,
+	cadenaHotelera,
+	categoria,
+	unidadesCategoria,
+	totalPlazas,
+	totalUnidadesAlojativas,
+	periodoExplotacionAnual,
+	direccionWeb,
+	direccionEstablecimiento,
+	municipio,
+	codigopostal,
+	provincia
+FROM fallidos;
+
+
+
+-- Municipios incorrectos.
+WITH fallidos AS (
+    DELETE FROM ${SCHEMA}.${TABLE} a
+	WHERE (SELECT count(*) FROM ${SCHEMA}.municipios m
+	  WHERE
+	   translate(regexp_replace(UPPER(m.municipio), ' DE ', ' ', 'gi'),'ÁÉÍÓÚÜÀÈÌÒÙÂÊÎÔÛÃÕÄËÏÖÜŸÝÑÇ','AEIOUUAEIOUAEIOUAOAEIOUYYNC')=
+	   translate(regexp_replace(UPPER(a.municipio), ' DE ', ' ', 'gi'),'ÁÉÍÓÚÜÀÈÌÒÙÂÊÎÔÛÃÕÄËÏÖÜŸÝÑÇ','AEIOUUAEIOUAEIOUAOAEIOUYYNC')
+	 )=0
+    RETURNING * ) INSERT INTO ${SCHEMA}.${TABLE}_ERRORES(
+	err_num,
+	err_desc,
+	err_fieldname,
+	err_code,
+	n_codificacionRegistral,
+	fechainscripcion,
+	numero_Inscripcion,
+	fechaAlta,
+	fechaBaja,
+	tipoEstablecimiento,
+	nif_dni,
+	razonSocial,
+	nTitulares,
+	porcentajeTitularidad,
+	denominacion,
+	cadenaHotelera,
+	categoria,
+	unidadesCategoria,
+	totalPlazas,
+	totalUnidadesAlojativas,
+	periodoExplotacionAnual,
+	direccionWeb,
+	direccionEstablecimiento,
+	municipio,
+	codigopostal,
+	provincia
+) SELECT 
+	row_number() OVER (ORDER BY NULL) AS err_num,
+	'Error: Municipio "' || municipio || '" no encontrado' AS err_desc,
+	'municipio' AS err_fieldname,
+	101 AS err_code,
+	n_codificacionRegistral,
+	fechainscripcion,
+	numero_Inscripcion,
+	fechaAlta,
+	fechaBaja,
+	tipoEstablecimiento,
+	nif_dni,
+	razonSocial,
+	nTitulares,
+	porcentajeTitularidad,
+	denominacion,
+	cadenaHotelera,
+	categoria,
+	unidadesCategoria,
+	totalPlazas,
+	totalUnidadesAlojativas,
+	periodoExplotacionAnual,
+	direccionWeb,
+	direccionEstablecimiento,
+	municipio,
+	codigopostal,
+	provincia
+FROM fallidos;
+
+-- DNI/NIF/CIFs incorrectos
+-- NOTA: Sólo se comprueba el formato, no el dígito/letra de control
+WITH fallidos AS (
+    DELETE FROM ${SCHEMA}.${TABLE} a
+	WHERE (CASE
+      	-- Atención, el orden de las expresiones es relevante.
+      	-- Cuando haya ambigüedad, se procesan como NIF antes que como CIF.
+      	WHEN nif_dni ~ '^\d{8}[A-Z]$' THEN true
+      	WHEN nif_dni ~ '^[XYZKLM]\d{7}[A-Z]$' THEN true
+      	-- CIF con número de control
+      	WHEN nif_dni ~ '^[ABEH]\d{8}$' THEN true
+      	-- CIF con letra de control (nota los NIF tienen preferencia sobre los CIF cuando haya conflicto)
+      	WHEN nif_dni ~ '^[KPQS]\d{7}[A-J]$' THEN true
+      	-- CIF con número o letra de control
+      	WHEN nif_dni ~ '^[CDFGJKLMNRUVW]\d{7}[0-9A-J]$' THEN true
+      	ELSE false
+    END)=false
+    RETURNING * ) INSERT INTO ${SCHEMA}.${TABLE}_ERRORES(
+	err_num,
+	err_desc,
+	err_fieldname,
+	err_code,
+	n_codificacionRegistral,
+	fechainscripcion,
+	numero_Inscripcion,
+	fechaAlta,
+	fechaBaja,
+	tipoEstablecimiento,
+	nif_dni,
+	razonSocial,
+	nTitulares,
+	porcentajeTitularidad,
+	denominacion,
+	cadenaHotelera,
+	categoria,
+	unidadesCategoria,
+	totalPlazas,
+	totalUnidadesAlojativas,
+	periodoExplotacionAnual,
+	direccionWeb,
+	direccionEstablecimiento,
+	municipio,
+	codigopostal,
+	provincia
+) SELECT 
+	row_number() OVER (ORDER BY NULL) AS err_num,
+	'Error: DNI/NIF/CIF "' || nif_dni || '" con formato incorrecto' AS err_desc,
+	'nif_dni' AS err_fieldname,
+	102 AS err_code,
+	n_codificacionRegistral,
+	fechainscripcion,
+	numero_Inscripcion,
+	fechaAlta,
+	fechaBaja,
+	tipoEstablecimiento,
+	nif_dni,
+	razonSocial,
+	nTitulares,
+	porcentajeTitularidad,
+	denominacion,
+	cadenaHotelera,
+	categoria,
+	unidadesCategoria,
+	totalPlazas,
+	totalUnidadesAlojativas,
+	periodoExplotacionAnual,
+	direccionWeb,
+	direccionEstablecimiento,
+	municipio,
+	codigopostal,
+	provincia
+FROM fallidos;
+
+
+
+
+
+</sql>
+      <sqlfromfile>N</sqlfromfile>
+      <useVariableSubstitution>Y</useVariableSubstitution>
+      <parallel>N</parallel>
+      <xloc>1072</xloc>
+      <yloc>352</yloc>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>Genera tabla final</name>
+      <description/>
+      <type>SQL</type>
+      <attributes/>
+      <connection>datos</connection>
+      <sendOneStatement>N</sendOneStatement>
+      <sql>DROP TABLE IF EXISTS ${SCHEMA}.${TABLE}_clean;
+CREATE TABLE ${SCHEMA}.${TABLE}_clean AS
+SELECT 
+ SUBSTRING(o.n_codificacionregistral FROM ' ([^ ]+)$') AS signatura,
+ o.denominacion AS nombrecomercial,
+ CASE 
+  WHEN UPPER(o.tipoestablecimiento)='HOTEL' THEN 'Hotelera'
+  ELSE 'Extrahotelera'
+ END AS grupo,
+ CASE 
+  WHEN UPPER(o.tipoestablecimiento)='HOTEL' THEN 'Hotelera'
+  ELSE 'Extrahotelera'
+ END AS modalidad,
+ o.tipoestablecimiento AS tipologia,
+ o.totalplazas AS PLZENEXPLOTACION,
+ o.unidadescategoria AS clasificacion,
+ o.direccionestablecimiento AS callecompleta,
+ CASE
+	 WHEN fechabaja IS NULL THEN 'Autorizado'
+	 ELSE 'Baja temporal'
+ END AS estado,
+ NULL AS datoscontacto,
+ o.razonsocial AS explotador,
+ o.codigopostal AS cp,
+ o.municipio AS localidad,
+ o.municipio AS municipio,
+ (SELECT isla FROM ${SCHEMA}.municipios m
+  WHERE
+   translate(regexp_replace(UPPER(m.municipio), ' DE ', ' ', 'gi'),'ÁÉÍÓÚÜÀÈÌÒÙÂÊÎÔÛÃÕÄËÏÖÜŸÝÑÇ','AEIOUUAEIOUAEIOUAOAEIOUYYNC')=
+   translate(regexp_replace(UPPER(o.municipio), ' DE ', ' ', 'gi'),'ÁÉÍÓÚÜÀÈÌÒÙÂÊÎÔÛÃÕÄËÏÖÜŸÝÑÇ','AEIOUUAEIOUAEIOUAOAEIOUYYNC')
+ ) AS isla,
+ 'No lo sé' AS tipovia,
+ 'No lo sé' AS via,
+ 'No lo sé' AS numero,
+ 'No lo sé' AS viacomplementaria,
+ 'No lo sé' AS longitud,
+ 'No lo sé' AS latitud,
+ 'No lo sé' AS altitud
+FROM ${SCHEMA}.${TABLE} o
+ORDER BY SUBSTRING(o.n_codificacionregistral FROM ' ([^ ]+)$') ASC;
+
+-- Ponemos la clave primaria
+ALTER TABLE ${SCHEMA}.${TABLE}_clean ADD CONSTRAINT ${TABLE}_clean_pk PRIMARY KEY (signatura);</sql>
+      <sqlfilename/>
+      <sqlfromfile>N</sqlfromfile>
+      <useVariableSubstitution>Y</useVariableSubstitution>
+      <parallel>N</parallel>
+      <xloc>1424</xloc>
+      <yloc>208</yloc>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>Detectar errores</name>
+      <description/>
+      <type>SQL</type>
+      <attributes/>
+      <connection>datos</connection>
+      <sendOneStatement>N</sendOneStatement>
+      <sql>-- Buscar los registros fallidos (con signatura no válida) en la tabla de datos y poner una copia en la tabla de errores.
+INSERT INTO ${SCHEMA}.${TABLE}_ERRORES(
+	err_num,
+	err_desc,
+	err_fieldname,
+	err_code,
+	n_codificacionRegistral,
+	fechainscripcion,
+	numero_Inscripcion,
+	fechaAlta,
+	fechaBaja,
+	tipoEstablecimiento,
+	nif_dni,
+	razonSocial,
+	nTitulares,
+	porcentajeTitularidad,
+	denominacion,
+	cadenaHotelera,
+	categoria,
+	unidadesCategoria,
+	totalPlazas,
+	totalUnidadesAlojativas,
+	periodoExplotacionAnual,
+	direccionWeb,
+	direccionEstablecimiento,
+	municipio,
+	codigopostal,
+	provincia
+)
+SELECT 
+	row_number() OVER (ORDER BY NULL) AS err_num,
+	'Error: Signatura incorrecta en "' || n_codificacionRegistral || '"' AS err_desc,
+	'n_codificacionRegistral' AS err_fieldname,
+	100 AS err_code,
+	n_codificacionRegistral,
+	fechainscripcion,
+	numero_Inscripcion,
+	fechaAlta,
+	fechaBaja,
+	tipoEstablecimiento,
+	nif_dni,
+	razonSocial,
+	nTitulares,
+	porcentajeTitularidad,
+	denominacion,
+	cadenaHotelera,
+	categoria,
+	unidadesCategoria,
+	totalPlazas,
+	totalUnidadesAlojativas,
+	periodoExplotacionAnual,
+	direccionWeb,
+	direccionEstablecimiento,
+	municipio,
+	codigopostal,
+	provincia
+FROM ${SCHEMA}.${TABLE}
+WHERE SUBSTRING(n_codificacionregistral FROM ' ([^ ]+)$') !~ '^(?:[A-Z]{1,2}-\d{2}-\d|V)-\d{7}$';
+
+
+-- Buscar los registros fallidos (sin municipio válido) en la tabla de datos y poner una copia en la tabla de errores.
+INSERT INTO ${SCHEMA}.${TABLE}_ERRORES(
+	err_num,
+	err_desc,
+	err_fieldname,
+	err_code,
+	n_codificacionRegistral,
+	fechainscripcion,
+	numero_Inscripcion,
+	fechaAlta,
+	fechaBaja,
+	tipoEstablecimiento,
+	nif_dni,
+	razonSocial,
+	nTitulares,
+	porcentajeTitularidad,
+	denominacion,
+	cadenaHotelera,
+	categoria,
+	unidadesCategoria,
+	totalPlazas,
+	totalUnidadesAlojativas,
+	periodoExplotacionAnual,
+	direccionWeb,
+	direccionEstablecimiento,
+	municipio,
+	codigopostal,
+	provincia
+)
+SELECT 
+	row_number() OVER (ORDER BY NULL) AS err_num,
+	'Error: Municipio "' || a.municipio || '" no encontrado' AS err_desc,
+	'municipio' AS err_fieldname,
+	101 AS err_code,
+	n_codificacionRegistral,
+	fechainscripcion,
+	numero_Inscripcion,
+	fechaAlta,
+	fechaBaja,
+	tipoEstablecimiento,
+	nif_dni,
+	razonSocial,
+	nTitulares,
+	porcentajeTitularidad,
+	denominacion,
+	cadenaHotelera,
+	categoria,
+	unidadesCategoria,
+	totalPlazas,
+	totalUnidadesAlojativas,
+	periodoExplotacionAnual,
+	direccionWeb,
+	direccionEstablecimiento,
+	municipio,
+	codigopostal,
+	provincia
+FROM ${SCHEMA}.${TABLE} a
+WHERE (SELECT count(*) FROM ${SCHEMA}.municipios m
+  WHERE
+   translate(regexp_replace(UPPER(m.municipio), ' DE ', ' ', 'gi'),'ÁÉÍÓÚÜÀÈÌÒÙÂÊÎÔÛÃÕÄËÏÖÜŸÝÑÇ','AEIOUUAEIOUAEIOUAOAEIOUYYNC')=
+   translate(regexp_replace(UPPER(a.municipio), ' DE ', ' ', 'gi'),'ÁÉÍÓÚÜÀÈÌÒÙÂÊÎÔÛÃÕÄËÏÖÜŸÝÑÇ','AEIOUUAEIOUAEIOUAOAEIOUYYNC')
+ )=0;</sql>
+      <sqlfromfile>N</sqlfromfile>
+      <useVariableSubstitution>Y</useVariableSubstitution>
+      <parallel>N</parallel>
+      <xloc>1024</xloc>
+      <yloc>448</yloc>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>Normalizar municipio</name>
+      <description/>
+      <type>SQL</type>
+      <attributes/>
+      <connection>datos</connection>
+      <sendOneStatement>N</sendOneStatement>
+      <sql>-- Actualizar el municipio con los valores normalizados desde la tabla Municipios
+UPDATE ${SCHEMA}.${TABLE} a
+SET municipio=(SELECT m.municipio FROM ${SCHEMA}.municipios m WHERE
+   translate(regexp_replace(UPPER(m.municipio), ' DE ', ' ', 'gi'),'ÁÉÍÓÚÜÀÈÌÒÙÂÊÎÔÛÃÕÄËÏÖÜŸÝÑÇ','AEIOUUAEIOUAEIOUAOAEIOUYYNC')=
+   translate(regexp_replace(UPPER(a.municipio), ' DE ', ' ', 'gi'),'ÁÉÍÓÚÜÀÈÌÒÙÂÊÎÔÛÃÕÄËÏÖÜŸÝÑÇ','AEIOUUAEIOUAEIOUAOAEIOUYYNC')
+);
+</sql>
+      <sqlfromfile>N</sqlfromfile>
+      <useVariableSubstitution>Y</useVariableSubstitution>
+      <parallel>N</parallel>
+      <xloc>1264</xloc>
+      <yloc>208</yloc>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>Marcar errores</name>
+      <description/>
+      <type>SQL</type>
+      <attributes/>
+      <connection>datos</connection>
+      <sendOneStatement>N</sendOneStatement>
+      <sql>-- Marcamos como inválidos (valido=false) aquellos registros que incumplen algunas reglas
+UPDATE FROM ${SCHEMA}.${TABLE} a
+SET valido=false
+WHERE (SUBSTRING(n_codificacionregistral FROM ' ([^ ]+)$') !~ '^(?:[A-Z]{1,2}-\d{2}-\d|V)-\d{7}$')
+OR (SELECT count(*) FROM ${SCHEMA}.municipios m
+  WHERE
+   translate(regexp_replace(UPPER(m.municipio), ' DE ', ' ', 'gi'),'ÁÉÍÓÚÜÀÈÌÒÙÂÊÎÔÛÃÕÄËÏÖÜŸÝÑÇ','AEIOUUAEIOUAEIOUAOAEIOUYYNC')=
+   translate(regexp_replace(UPPER(a.municipio), ' DE ', ' ', 'gi'),'ÁÉÍÓÚÜÀÈÌÒÙÂÊÎÔÛÃÕÄËÏÖÜŸÝÑÇ','AEIOUUAEIOUAEIOUAOAEIOUYYNC')
+ )=0;</sql>
+      <sqlfromfile>N</sqlfromfile>
+      <useVariableSubstitution>Y</useVariableSubstitution>
+      <parallel>N</parallel>
+      <xloc>976</xloc>
+      <yloc>544</yloc>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>Elimina DNI/NIF/CIF incorrectos</name>
+      <description/>
+      <type>SQL</type>
+      <attributes/>
+      <connection>datos</connection>
+      <sendOneStatement>N</sendOneStatement>
+      <sql>-- Movemos los registros incorrectos desde la tabla de datos a la de errores.
+-- Usando CTE
+
+
+-- NIF/DNIs incorrectos
+WITH fallidos AS (
+    DELETE FROM ${SCHEMA}.${TABLE} a
+	WHERE (CASE
+      	-- Atención, el orden de las expresiones es relevante.
+      	-- Cuando haya ambigüedad, se procesan como NIF antes que como CIF.
+      	-- Sólo validamos los DNI/NIFs, los CIFs serán validados después.
+      	WHEN nif_dni ~ '^\d{8}[A-Z]$' AND SUBSTRING(nif_dni, 9, 1) = SUBSTR('TRWAGMYFPDXBNJZSQVHLCKE', (SUBSTRING(nif_dni, 1, 8)::int % 23) + 1, 1) THEN true
+      	WHEN nif_dni ~ '^[XYZKLM]\d{7}[A-Z]$' AND SUBSTRING(nif_dni, 9, 1) = SUBSTR('TRWAGMYFPDXBNJZSQVHLCKE', (SUBSTRING((TRANSLATE(LEFT(nif_dni,1),'XYZKLM','012000') || SUBSTRING(nif_dni, 2)), 1, 8)::int % 23) + 1, 1) THEN true
+      	-- CIF con número de control
+      	WHEN nif_dni ~ '^[ABEH]\d{8}$' THEN true
+      	-- CIF con letra de control (nota los NIF tienen preferencia sobre los CIF cuando haya conflicto)
+      	WHEN nif_dni ~ '^[KPQS]\d{7}[A-J]$' THEN true
+      	-- CIF con número o letra de control
+      	WHEN nif_dni ~ '^[CDFGJKLMNRUVW]\d{7}[0-9A-J]$' THEN true
+      	ELSE false
+    END)=false
+    RETURNING * ) INSERT INTO ${SCHEMA}.${TABLE}_ERRORES(
+	err_num,
+	err_desc,
+	err_fieldname,
+	err_code,
+	n_codificacionRegistral,
+	fechainscripcion,
+	numero_Inscripcion,
+	fechaAlta,
+	fechaBaja,
+	tipoEstablecimiento,
+	nif_dni,
+	razonSocial,
+	nTitulares,
+	porcentajeTitularidad,
+	denominacion,
+	cadenaHotelera,
+	categoria,
+	unidadesCategoria,
+	totalPlazas,
+	totalUnidadesAlojativas,
+	periodoExplotacionAnual,
+	direccionWeb,
+	direccionEstablecimiento,
+	municipio,
+	codigopostal,
+	provincia
+) SELECT 
+	row_number() OVER (ORDER BY NULL) AS err_num,
+	'Error: DNI/NIF "' || nif_dni || '" incorrecto (letra de control fallida)' AS err_desc,
+	'nif_dni' AS err_fieldname,
+	103 AS err_code,
+	n_codificacionRegistral,
+	fechainscripcion,
+	numero_Inscripcion,
+	fechaAlta,
+	fechaBaja,
+	tipoEstablecimiento,
+	nif_dni,
+	razonSocial,
+	nTitulares,
+	porcentajeTitularidad,
+	denominacion,
+	cadenaHotelera,
+	categoria,
+	unidadesCategoria,
+	totalPlazas,
+	totalUnidadesAlojativas,
+	periodoExplotacionAnual,
+	direccionWeb,
+	direccionEstablecimiento,
+	municipio,
+	codigopostal,
+	provincia
+FROM fallidos;
+
+
+
+-- CIFs incorrectos
+WITH fallidos AS (
+    DELETE FROM ${SCHEMA}.${TABLE} a
+	WHERE (CASE
+      	-- Atención, el orden de las expresiones es relevante.
+      	-- Cuando haya ambigüedad, se procesan como NIF antes que como CIF.
+      	-- Sólo validamos los CIFs, los DNI/NIFs ya han sido validados antes.
+      	WHEN nif_dni ~ '^\d{8}[A-Z]$' THEN true
+      	WHEN nif_dni ~ '^[XYZKLM]\d{7}[A-Z]$' THEN true
+      	-- CIF con número de control
+      	WHEN nif_dni ~ '^[ABEH]\d{8}$'
+      	  AND SUBSTRING(nif_dni,9,1) = (
+			(10 - (
+					-- suma posiciones pares (2,4,6)
+					(SUBSTRING(nif_dni,3,1)::int) + (SUBSTRING(nif_dni,5,1)::int) + (SUBSTRING(nif_dni,7,1)::int) +
+					-- suma posiciones impares multiplicadas por 2 y sumando nif_dniras
+					(((SUBSTRING(nif_dni,2,1)::int)*2)/10) + (((SUBSTRING(nif_dni,2,1)::int)*2)%10) +
+					(((SUBSTRING(nif_dni,4,1)::int)*2)/10) + (((SUBSTRING(nif_dni,4,1)::int)*2)%10) +
+					(((SUBSTRING(nif_dni,6,1)::int)*2)/10) + (((SUBSTRING(nif_dni,6,1)::int)*2)%10) +
+					(((SUBSTRING(nif_dni,8,1)::int)*2)/10) + (((SUBSTRING(nif_dni,8,1)::int)*2)%10)
+				) % 10
+			) % 10)::text
+      	THEN true
+      	-- CIF con letra de control (nota los NIF tienen preferencia sobre los CIF cuando haya conflicto)
+      	WHEN nif_dni ~ '^[KPQS]\d{7}[A-J]$'
+			AND SUBSTRING(nif_dni,9,1) = SUBSTRING(
+				'JABCDEFGHI',
+				(10 - (
+						-- suma posiciones pares (2,4,6)
+						(SUBSTRING(nif_dni,3,1)::int) + (SUBSTRING(nif_dni,5,1)::int) + (SUBSTRING(nif_dni,7,1)::int) +
+						-- suma posiciones impares multiplicadas por 2 y sumando nif_dniras
+						(((SUBSTRING(nif_dni,2,1)::int)*2)/10) + (((SUBSTRING(nif_dni,2,1)::int)*2)%10) +
+						(((SUBSTRING(nif_dni,4,1)::int)*2)/10) + (((SUBSTRING(nif_dni,4,1)::int)*2)%10) +
+						(((SUBSTRING(nif_dni,6,1)::int)*2)/10) + (((SUBSTRING(nif_dni,6,1)::int)*2)%10) +
+						(((SUBSTRING(nif_dni,8,1)::int)*2)/10) + (((SUBSTRING(nif_dni,8,1)::int)*2)%10)
+					) % 10
+				) + 1, 1)
+      	THEN true
+      	-- CIF con número o letra de control
+      	WHEN nif_dni ~ '^[CDFGJKLMNRUVW]\d{7}[0-9A-J]$'
+      	  AND (SUBSTRING(nif_dni,9,1) = (
+			(10 - (
+					-- suma posiciones pares (2,4,6)
+					(SUBSTRING(nif_dni,3,1)::int) + (SUBSTRING(nif_dni,5,1)::int) + (SUBSTRING(nif_dni,7,1)::int) +
+					-- suma posiciones impares multiplicadas por 2 y sumando nif_dniras
+					(((SUBSTRING(nif_dni,2,1)::int)*2)/10) + (((SUBSTRING(nif_dni,2,1)::int)*2)%10) +
+					(((SUBSTRING(nif_dni,4,1)::int)*2)/10) + (((SUBSTRING(nif_dni,4,1)::int)*2)%10) +
+					(((SUBSTRING(nif_dni,6,1)::int)*2)/10) + (((SUBSTRING(nif_dni,6,1)::int)*2)%10) +
+					(((SUBSTRING(nif_dni,8,1)::int)*2)/10) + (((SUBSTRING(nif_dni,8,1)::int)*2)%10)
+				) % 10
+			) % 10)::text)
+      	      OR (
+			    SUBSTRING(nif_dni,9,1) = SUBSTRING(
+				'JABCDEFGHI',
+				(10 - (
+						-- suma posiciones pares (2,4,6)
+						(SUBSTRING(nif_dni,3,1)::int) + (SUBSTRING(nif_dni,5,1)::int) + (SUBSTRING(nif_dni,7,1)::int) +
+						-- suma posiciones impares multiplicadas por 2 y sumando nif_dniras
+						(((SUBSTRING(nif_dni,2,1)::int)*2)/10) + (((SUBSTRING(nif_dni,2,1)::int)*2)%10) +
+						(((SUBSTRING(nif_dni,4,1)::int)*2)/10) + (((SUBSTRING(nif_dni,4,1)::int)*2)%10) +
+						(((SUBSTRING(nif_dni,6,1)::int)*2)/10) + (((SUBSTRING(nif_dni,6,1)::int)*2)%10) +
+						(((SUBSTRING(nif_dni,8,1)::int)*2)/10) + (((SUBSTRING(nif_dni,8,1)::int)*2)%10)
+					) % 10
+				) + 1, 1)
+			)
+      	THEN true
+      	ELSE false
+    END)=false
+    RETURNING * ) INSERT INTO ${SCHEMA}.${TABLE}_ERRORES(
+	err_num,
+	err_desc,
+	err_fieldname,
+	err_code,
+	n_codificacionRegistral,
+	fechainscripcion,
+	numero_Inscripcion,
+	fechaAlta,
+	fechaBaja,
+	tipoEstablecimiento,
+	nif_dni,
+	razonSocial,
+	nTitulares,
+	porcentajeTitularidad,
+	denominacion,
+	cadenaHotelera,
+	categoria,
+	unidadesCategoria,
+	totalPlazas,
+	totalUnidadesAlojativas,
+	periodoExplotacionAnual,
+	direccionWeb,
+	direccionEstablecimiento,
+	municipio,
+	codigopostal,
+	provincia
+) SELECT 
+	row_number() OVER (ORDER BY NULL) AS err_num,
+	'Error: CIF "' || nif_dni || '" incorrecto (dígito/letra de control fallido)' AS err_desc,
+	'nif_dni' AS err_fieldname,
+	104 AS err_code,
+	n_codificacionRegistral,
+	fechainscripcion,
+	numero_Inscripcion,
+	fechaAlta,
+	fechaBaja,
+	tipoEstablecimiento,
+	nif_dni,
+	razonSocial,
+	nTitulares,
+	porcentajeTitularidad,
+	denominacion,
+	cadenaHotelera,
+	categoria,
+	unidadesCategoria,
+	totalPlazas,
+	totalUnidadesAlojativas,
+	periodoExplotacionAnual,
+	direccionWeb,
+	direccionEstablecimiento,
+	municipio,
+	codigopostal,
+	provincia
+FROM fallidos;
+
+
+
+
+</sql>
+      <sqlfromfile>N</sqlfromfile>
+      <useVariableSubstitution>Y</useVariableSubstitution>
+      <parallel>N</parallel>
+      <xloc>1264</xloc>
+      <yloc>352</yloc>
+      <attributes_hac/>
+    </action>
+    <action>
+      <name>Write to log</name>
+      <description/>
+      <type>WRITE_TO_LOG</type>
+      <attributes/>
+      <loglevel>Basic</loglevel>
+      <logmessage>Se leyeron ${NUM_FILAS_CSV} del fichero de entrada (${FICHERO}).</logmessage>
+      <logsubject>INFO</logsubject>
+      <parallel>N</parallel>
+      <xloc>1600</xloc>
+      <yloc>208</yloc>
+      <attributes_hac/>
+    </action>
+  </actions>
+  <hops>
+    <hop>
+      <from>Check params</from>
+      <to>Settings</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Settings</from>
+      <to>Crea tablas</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Crea tablas</from>
+      <to>Descarga datos</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Descarga datos</from>
+      <to>main.hpl</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Start</from>
+      <to>Debug params</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+    </hop>
+    <hop>
+      <from>Debug params</from>
+      <to>Check params</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Normalizar municipio</from>
+      <to>Genera tabla final</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>main.hpl</from>
+      <to>Elimina incorrectos</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Elimina incorrectos</from>
+      <to>Normalizar municipio</to>
+      <enabled>N</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Elimina incorrectos</from>
+      <to>Elimina DNI/NIF/CIF incorrectos</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Elimina DNI/NIF/CIF incorrectos</from>
+      <to>Normalizar municipio</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>main.hpl</from>
+      <to>Normalizar municipio</to>
+      <enabled>N</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Genera tabla final</from>
+      <to>Write to log</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Write to log</from>
+      <to>Success</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+  </hops>
+  <notepads>
+    <notepad>
+      <backgroundcolorblue>128</backgroundcolorblue>
+      <backgroundcolorgreen>128</backgroundcolorgreen>
+      <backgroundcolorred>255</backgroundcolorred>
+      <bordercolorblue>90</bordercolorblue>
+      <bordercolorgreen>58</bordercolorgreen>
+      <bordercolorred>14</bordercolorred>
+      <fontbold>N</fontbold>
+      <fontcolorblue>90</fontcolorblue>
+      <fontcolorgreen>58</fontcolorgreen>
+      <fontcolorred>14</fontcolorred>
+      <fontitalic>N</fontitalic>
+      <fontname>Segoe UI</fontname>
+      <fontsize>14</fontsize>
+      <height>36</height>
+      <xloc>1120</xloc>
+      <yloc>448</yloc>
+      <note>&lt;=== [Opción B] Copia registros incorrectos a la tabla de errores</note>
+      <width>561</width>
+    </notepad>
+    <notepad>
+      <backgroundcolorblue>128</backgroundcolorblue>
+      <backgroundcolorgreen>128</backgroundcolorgreen>
+      <backgroundcolorred>255</backgroundcolorred>
+      <bordercolorblue>90</bordercolorblue>
+      <bordercolorgreen>58</bordercolorgreen>
+      <bordercolorred>14</bordercolorred>
+      <fontbold>N</fontbold>
+      <fontcolorblue>90</fontcolorblue>
+      <fontcolorgreen>58</fontcolorgreen>
+      <fontcolorred>14</fontcolorred>
+      <fontitalic>N</fontitalic>
+      <fontname>Segoe UI</fontname>
+      <fontsize>14</fontsize>
+      <height>36</height>
+      <xloc>1072</xloc>
+      <yloc>544</yloc>
+      <note>&lt;=== [Opción C] Marca los registros incorrectos sin borrarlos</note>
+      <width>533</width>
+    </notepad>
+    <notepad>
+      <backgroundcolorblue>128</backgroundcolorblue>
+      <backgroundcolorgreen>128</backgroundcolorgreen>
+      <backgroundcolorred>255</backgroundcolorred>
+      <bordercolorblue>90</bordercolorblue>
+      <bordercolorgreen>58</bordercolorgreen>
+      <bordercolorred>14</bordercolorred>
+      <fontbold>N</fontbold>
+      <fontcolorblue>90</fontcolorblue>
+      <fontcolorgreen>58</fontcolorgreen>
+      <fontcolorred>14</fontcolorred>
+      <fontitalic>N</fontitalic>
+      <fontname>Segoe UI</fontname>
+      <fontsize>14</fontsize>
+      <height>36</height>
+      <xloc>1392</xloc>
+      <yloc>352</yloc>
+      <note>&lt;===  [Opción A] Mueve registros incorrectos a la tabla de errores</note>
+      <width>575</width>
+    </notepad>
+    <notepad>
+      <backgroundcolorblue>255</backgroundcolorblue>
+      <backgroundcolorgreen>255</backgroundcolorgreen>
+      <backgroundcolorred>128</backgroundcolorred>
+      <bordercolorblue>90</bordercolorblue>
+      <bordercolorgreen>58</bordercolorgreen>
+      <bordercolorred>14</bordercolorred>
+      <fontbold>N</fontbold>
+      <fontcolorblue>90</fontcolorblue>
+      <fontcolorgreen>58</fontcolorgreen>
+      <fontcolorred>14</fontcolorred>
+      <fontitalic>N</fontitalic>
+      <fontname>Segoe UI</fontname>
+      <fontsize>22</fontsize>
+      <height>52</height>
+      <xloc>48</xloc>
+      <yloc>32</yloc>
+      <note>Descarga de datos de alojamiento desde el backoffice INTUR a fecha 28/06/2019.</note>
+      <width>1120</width>
+    </notepad>
+    <notepad>
+      <backgroundcolorblue>64</backgroundcolorblue>
+      <backgroundcolorgreen>128</backgroundcolorgreen>
+      <backgroundcolorred>255</backgroundcolorred>
+      <bordercolorblue>90</bordercolorblue>
+      <bordercolorgreen>58</bordercolorgreen>
+      <bordercolorred>14</bordercolorred>
+      <fontbold>N</fontbold>
+      <fontcolorblue>90</fontcolorblue>
+      <fontcolorgreen>58</fontcolorgreen>
+      <fontcolorred>14</fontcolorred>
+      <fontitalic>N</fontitalic>
+      <fontname>Segoe UI</fontname>
+      <fontsize>12</fontsize>
+      <height>362</height>
+      <xloc>16</xloc>
+      <yloc>640</yloc>
+      <note>PROBLEMAS ENCONTRADOS:
+Aunque el número de registros descargados es siempre el mismo (20795), hay múltiples errores:
+ * valores incorrectos = posiblemente de origen en captura (ej. municipios mal escritos o incompletos, texto mal codificados, direcciones incorrectas/incompletas,dnis/nifs incorrectos, etc.)
+ * valores incorrectos sistemáticos = posiblemente de origen posterior a la captura (ej.  "&lt;b>Extrahotelera", "&lt;b>Hotelera" en la columna categoría)
+ * mal formateados = posiblemente de origen en el proceso de exportación (ej. hay datos en columnas que no corresponden, NULL en columnas, valores traspuestos entre columnas, etc)
+ * números de inscripción cambiantes para un mismo registro = posiblemente de origen en el proceso de exportación (ej. cambios en los campos n_codificacionRegistral y numero_Inscripcion entre descargas)
+Además hay columnas con formatos inconsistentes, probablemente de origen en captura, como en la columna numero_Inscripcion, faltan los datos de geolocalización, etc.
+NOTA: el número de errores detectados fluctúa ligeramente entre descargas. En una descarga típica, se descartan 773 registros de 20795 recibidos (el 3.71%)
+El desglose de los tipos de error (a veces más de uno por registro), es el siguiente:
+34 = signatura incorrecta
+212 = municipio incorrecto
+419 = DNI/NIF/CIF con formato inválido
+29 = dni con letra de control incorrecta
+8 = cif con dígito/letra de control incorrecta
+1 = fechaAlta inválida
+1 = nTitulares, número no válido</note>
+      <width>1445</width>
+    </notepad>
+    <notepad>
+      <backgroundcolorblue>251</backgroundcolorblue>
+      <backgroundcolorgreen>232</backgroundcolorgreen>
+      <backgroundcolorred>201</backgroundcolorred>
+      <bordercolorblue>90</bordercolorblue>
+      <bordercolorgreen>58</bordercolorgreen>
+      <bordercolorred>14</bordercolorred>
+      <fontbold>N</fontbold>
+      <fontcolorblue>90</fontcolorblue>
+      <fontcolorgreen>58</fontcolorgreen>
+      <fontcolorred>14</fontcolorred>
+      <fontitalic>N</fontitalic>
+      <fontname>Segoe UI</fontname>
+      <fontsize>14</fontsize>
+      <height>62</height>
+      <xloc>48</xloc>
+      <yloc>112</yloc>
+      <note>Se espera obtener una tabla depurada con 21.018 registros.
+Actualmente se obtienen 20.548 registros aproximadamente.</note>
+      <width>519</width>
+    </notepad>
+  </notepads>
+  <attributes/>
+</workflow>

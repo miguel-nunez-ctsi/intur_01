@@ -1,0 +1,33 @@
+{
+  "description" : "ETL para la descarga de datos sobre alojamiento turístico desde la web INTUR",
+  "company" : "CTSI",
+  "department" : "Unidad del Dato",
+  "metadataBaseFolder" : "${PROJECT_HOME}/metadata",
+  "unitTestsBasePath" : "${PROJECT_HOME}",
+  "dataSetsCsvFolder" : "${PROJECT_HOME}/datasets",
+  "enforcingExecutionInHome" : true,
+  "parentProjectName" : "default",
+  "config" : {
+    "variables" : [ {
+      "name" : "DBNAME",
+      "value" : "${POSTGRES_DB}",
+      "description" : "Nombre de la base datos"
+    }, {
+      "name" : "DBHOST",
+      "value" : "${POSTGRES_HOST}",
+      "description" : "Hostname del servidor PostgreSQL"
+    }, {
+      "name" : "DBPORT",
+      "value" : "${POSTGRES_PORT}",
+      "description" : "Puerto TCP de escucha del servidor PostgreSQL"
+    }, {
+      "name" : "DBUSER",
+      "value" : "${POSTGRES_USER}",
+      "description" : "Usuario de base de datos"
+    }, {
+      "name" : "DBPWD",
+      "value" : "${POSTGRES_PASSWORD}",
+      "description" : "Password de base de datos"
+    } ]
+  }
+}

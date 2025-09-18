@@ -1,0 +1,1960 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+  <info>
+    <name>main</name>
+    <name_sync_with_filename>Y</name_sync_with_filename>
+    <description/>
+    <extended_description/>
+    <pipeline_version/>
+    <pipeline_type>Normal</pipeline_type>
+    <pipeline_status>0</pipeline_status>
+    <parameters>
+      <parameter>
+        <name>FICHERO</name>
+        <default_value>${PROJECT_HOME}\resultado_corto.csv</default_value>
+        <description>Fichero CSV con los datos a insertar</description>
+      </parameter>
+      <parameter>
+        <name>SCHEMA</name>
+        <default_value>public</default_value>
+        <description>Esquema de la tabla a cargar</description>
+      </parameter>
+      <parameter>
+        <name>TABLE</name>
+        <default_value>alojamientos</default_value>
+        <description>Nombre de la tabla a cargar</description>
+      </parameter>
+    </parameters>
+    <capture_transform_performance>N</capture_transform_performance>
+    <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+    <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+    <created_user>-</created_user>
+    <created_date>2025/09/10 09:39:26.172</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2025/09/10 09:39:26.172</modified_date>
+  </info>
+  <notepads>
+  </notepads>
+  <order>
+    <hop>
+      <from>CSV file input</from>
+      <to>Strings cut</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>CSV file input</from>
+      <to>Table output ERRORES</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Check and Convert</from>
+      <to>Table output</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Check and Convert</from>
+      <to>Table output ERRORES 3</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Select values</from>
+      <to>Check and Convert</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Select values</from>
+      <to>Table output ERRORES 2</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Strings cut</from>
+      <to>Set field value to a constant</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Data grid</from>
+      <to>Municipios</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Set field value to a constant</from>
+      <to>Normaliza DNIs</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Normaliza DNIs</from>
+      <to>Select values</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Table output</from>
+      <to>Group by</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Group by</from>
+      <to>Set NUM_FILAS_CSV</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform>
+    <name>CSV file input</name>
+    <type>CSVInput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <filename>${FICHERO}</filename>
+    <filename_field/>
+    <rownum_field>fila</rownum_field>
+    <include_filename>N</include_filename>
+    <separator>;</separator>
+    <enclosure/>
+    <header>Y</header>
+    <buffer_size>50000</buffer_size>
+    <schemaDefinition/>
+    <lazy_conversion>Y</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <newline_possible>N</newline_possible>
+    <encoding/>
+    <fields>
+      <field>
+        <name>n_codificacionRegistral</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>fechainscripcion</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>numero_Inscripcion</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>fechaAlta</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>fechaBaja</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>tipoEstablecimiento</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>nif_dni</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>razonSocial</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>120</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>nTitulares</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>porcentajeTitularidad</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>denominacion</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>120</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>cadenaHotelera</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>categoria</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>unidadesCategoria</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>totalPlazas</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>totalUnidadesAlojativas</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>periodoExplotacionAnual</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>direccionWeb</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>120</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>direccionEstablecimiento</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>120</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>municipio</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>codigopostal</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+      <field>
+        <name>provincia</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>,</decimal>
+        <group>.</group>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>both</trim_type>
+      </field>
+    </fields>
+    <attributes/>
+    <GUI>
+      <xloc>96</xloc>
+      <yloc>64</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Check and Convert</name>
+    <type>UserDefinedJavaClass</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <definitions>
+      <definition>
+        <class_type>TRANSFORM_CLASS</class_type>
+        <class_name>Processor</class_name>
+        <class_source>//
+// Perform the equivalent of processing one row. Typically this means reading a row from input
+// (getRow()) and passing a row to output (putRow)).
+//
+// @return false if no more rows can be processed or an error occurred.
+// @throws HopException
+//
+
+/*
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+*/
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+int errCnt;
+SimpleDateFormat sdf;
+String signatura;
+
+void logOutput(String msg) {
+  //if(log.isDebug()) {
+   logDebug(msg);
+  //}
+}
+
+boolean checkDate(String fnIn, String fnOut, Object[] r) throws HopException {
+  boolean hayError = false;
+  String errMsg = "";
+  try {
+    logOutput("["+signatura+"] Procesando campo '"+fnIn+"'...");
+    Date fecha = null;
+    String valor = get(Fields.In, fnIn).getString(r);
+    if (valor != null) {
+      logOutput("["+signatura+"] Campo '"+fnIn+"' con '"+valor+"'.");
+      fecha = sdf.parse(valor);
+    } else {
+      logOutput("["+signatura+"] Campo '"+fnIn+"' vacío.");
+    }
+    get(Fields.Out, fnOut).setValue(r, fecha);
+    //Date fecha = get(Fields.In, fnIn).getDate(r);
+  } catch (Exception e) {
+    hayError = true;
+    errMsg = e.getMessage();
+    logError("["+signatura+"] Fecha incorrecta en columna '"+fnIn+"': "+errMsg);
+  }
+  if (hayError) {
+    errCnt++;
+    putError(data.outputRowMeta, r, errCnt, "Fecha no válida. "+errMsg, fnIn, "DEC_0");
+  } else {
+    //putRow(data.outputRowMeta, r);
+  }
+  return (hayError==false);
+}
+
+boolean checkInteger(String fnIn, String fnOut, Object[] r) throws HopException {
+  boolean hayError = false;
+  String errMsg = "";
+  try {
+    logOutput("["+signatura+"] Procesando campo '"+fnIn+"'...");
+    Long entero = null;
+    String valor = get(Fields.In, fnIn).getString(r);
+    if (valor != null) {
+      logOutput("["+signatura+"] Campo '"+fnIn+"' con '"+valor+"'.");
+      entero = Long.parseLong(valor);
+    } else {
+      logOutput("["+signatura+"] Campo '"+fnIn+"' vacío.");
+    }
+    get(Fields.Out, fnOut).setValue(r, entero);
+    //Date fecha = get(Fields.In, fnIn).getDate(r);
+  } catch (Exception e) {
+    hayError = true;
+    errMsg = e.getMessage();
+    logError("["+signatura+"] Entero incorrecto en columna '"+fnIn+"': "+errMsg);
+  }
+  if (hayError) {
+    errCnt++;
+    putError(data.outputRowMeta, r, errCnt, "Entero no válido. "+ errMsg, fnIn, "DEC_0");
+  } else {
+    //putRow(data.outputRowMeta, r);
+  }
+  return (hayError==false);
+}
+
+String fieldName;
+int fieldIndex;
+public boolean processRow() throws HopException {
+  if (first) {
+    first = false;
+    errCnt = 0;
+    sdf = new SimpleDateFormat("dd-MM-yyyy");
+    fieldName = getParameter("INPUT_FIELDNAME");
+    //fieldIndex = getInputRowMeta().indexOfValue(fieldName);
+    fieldIndex = data.inputRowMeta.indexOfValue(fieldName);
+  }
+
+  Object[] r = getRow();
+
+  if (r == null) {
+    setOutputDone();
+    return false;
+  }
+
+  r = createOutputRow(r, data.outputRowMeta.size());
+  /**/
+  signatura = get(Fields.In, "n_codificacionRegistral").getString(r);
+  boolean res = checkDate("fechaInscripcion", "fechaInscripcion2", r);
+  res &amp;= checkDate("fechaAlta", "fechaAlta2", r);
+  res &amp;= checkDate("fechaBaja", "fechaBaja2", r);
+  res &amp;= checkInteger("nTitulares", "nTitulares2", r);
+  res &amp;= checkInteger("porcentajeTitularidad", "porcentajeTitularidad2", r);
+  res &amp;= checkInteger("totalPlazas", "totalPlazas2", r);
+  res &amp;= checkInteger("totalUnidadesAlojativas", "totalUnidadesAlojativas2", r);
+  res &amp;= checkInteger("periodoExplotacionAnual", "periodoExplotacionAnual2", r);
+  /**/
+  if (res) {
+    putRow(data.outputRowMeta, r);
+  }
+  return true;
+}
+</class_source>
+      </definition>
+    </definitions>
+    <fields>
+      <field>
+        <field_name>fechainscripcion2</field_name>
+        <field_type>Date</field_type>
+        <field_length>-1</field_length>
+        <field_precision>-1</field_precision>
+      </field>
+      <field>
+        <field_name>fechaAlta2</field_name>
+        <field_type>Date</field_type>
+        <field_length>-1</field_length>
+        <field_precision>-1</field_precision>
+      </field>
+      <field>
+        <field_name>fechaBaja2</field_name>
+        <field_type>Date</field_type>
+        <field_length>-1</field_length>
+        <field_precision>-1</field_precision>
+      </field>
+      <field>
+        <field_name>nTitulares2</field_name>
+        <field_type>Integer</field_type>
+        <field_length>-1</field_length>
+        <field_precision>-1</field_precision>
+      </field>
+      <field>
+        <field_name>porcentajeTitularidad2</field_name>
+        <field_type>Integer</field_type>
+        <field_length>-1</field_length>
+        <field_precision>-1</field_precision>
+      </field>
+      <field>
+        <field_name>totalPlazas2</field_name>
+        <field_type>Integer</field_type>
+        <field_length>-1</field_length>
+        <field_precision>-1</field_precision>
+      </field>
+      <field>
+        <field_name>totalUnidadesAlojativas2</field_name>
+        <field_type>Integer</field_type>
+        <field_length>-1</field_length>
+        <field_precision>-1</field_precision>
+      </field>
+      <field>
+        <field_name>periodoExplotacionAnual2</field_name>
+        <field_type>Integer</field_type>
+        <field_length>-1</field_length>
+        <field_precision>-1</field_precision>
+      </field>
+    </fields>
+    <clear_result_fields>N</clear_result_fields>
+    <info_transforms/>
+    <target_transforms/>
+    <usage_parameters>
+      <usage_parameter>
+        <parameter_tag>INPUT_FIELDNAME</parameter_tag>
+        <parameter_value>fechaAlta</parameter_value>
+        <parameter_description>Fecha de alta</parameter_description>
+      </usage_parameter>
+    </usage_parameters>
+    <attributes/>
+    <GUI>
+      <xloc>1008</xloc>
+      <yloc>64</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Data grid</name>
+    <type>DataGrid</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <data>
+      <line>
+        <item>Agaete</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Agüimes</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Antigua</item>
+        <item>LAS PALMAS</item>
+        <item>FUERTEVENTURA</item>
+      </line>
+      <line>
+        <item>Arrecife</item>
+        <item>LAS PALMAS</item>
+        <item>LANZAROTE</item>
+      </line>
+      <line>
+        <item>Artenara</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Arucas</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Betancuria</item>
+        <item>LAS PALMAS</item>
+        <item>FUERTEVENTURA</item>
+      </line>
+      <line>
+        <item>Firgas</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Gáldar</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Haría</item>
+        <item>LAS PALMAS</item>
+        <item>LANZAROTE</item>
+      </line>
+      <line>
+        <item>Ingenio</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Mogán</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Moya</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>La Oliva</item>
+        <item>LAS PALMAS</item>
+        <item>FUERTEVENTURA</item>
+      </line>
+      <line>
+        <item>Pájara</item>
+        <item>LAS PALMAS</item>
+        <item>FUERTEVENTURA</item>
+      </line>
+      <line>
+        <item>Las Palmas de Gran Canaria</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Puerto del Rosario</item>
+        <item>LAS PALMAS</item>
+        <item>FUERTEVENTURA</item>
+      </line>
+      <line>
+        <item>San Bartolomé</item>
+        <item>LAS PALMAS</item>
+        <item>LANZAROTE</item>
+      </line>
+      <line>
+        <item>San Bartolomé de Tirajana</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>La Aldea de San Nicolás</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Santa Brígida</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Santa Lucía de Tirajana</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Santa María de Guía de Gran Canaria</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Teguise</item>
+        <item>LAS PALMAS</item>
+        <item>LANZAROTE</item>
+      </line>
+      <line>
+        <item>Tejeda</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Telde</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Teror</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Tías</item>
+        <item>LAS PALMAS</item>
+        <item>LANZAROTE</item>
+      </line>
+      <line>
+        <item>Tinajo</item>
+        <item>LAS PALMAS</item>
+        <item>LANZAROTE</item>
+      </line>
+      <line>
+        <item>Tuineje</item>
+        <item>LAS PALMAS</item>
+        <item>FUERTEVENTURA</item>
+      </line>
+      <line>
+        <item>Valsequillo de Gran Canaria</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Valleseco</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Vega de San Mateo</item>
+        <item>LAS PALMAS</item>
+        <item>GRAN CANARIA</item>
+      </line>
+      <line>
+        <item>Yaiza</item>
+        <item>LAS PALMAS</item>
+        <item>LANZAROTE</item>
+      </line>
+      <line>
+        <item>Adeje</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Agulo</item>
+        <item>TENERIFE</item>
+        <item>LA GOMERA</item>
+      </line>
+      <line>
+        <item>Alajeró</item>
+        <item>TENERIFE</item>
+        <item>LA GOMERA</item>
+      </line>
+      <line>
+        <item>Arafo</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Arico</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Arona</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Barlovento</item>
+        <item>TENERIFE</item>
+        <item>LA PALMA</item>
+      </line>
+      <line>
+        <item>Breña Alta</item>
+        <item>TENERIFE</item>
+        <item>LA PALMA</item>
+      </line>
+      <line>
+        <item>Breña Baja</item>
+        <item>TENERIFE</item>
+        <item>LA PALMA</item>
+      </line>
+      <line>
+        <item>Buenavista del Norte</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Candelaria</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Fasnia</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Frontera</item>
+        <item>TENERIFE</item>
+        <item>EL HIERRO</item>
+      </line>
+      <line>
+        <item>Fuencaliente de La Palma</item>
+        <item>TENERIFE</item>
+        <item>LA PALMA</item>
+      </line>
+      <line>
+        <item>Garachico</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Garafía</item>
+        <item>TENERIFE</item>
+        <item>LA PALMA</item>
+      </line>
+      <line>
+        <item>Granadilla de Abona</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>La Guancha</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Guía de Isora</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Güímar</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Hermigua</item>
+        <item>TENERIFE</item>
+        <item>LA GOMERA</item>
+      </line>
+      <line>
+        <item>Icod de los Vinos</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>San Cristóbal de La Laguna</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Los Llanos de Aridane</item>
+        <item>TENERIFE</item>
+        <item>LA PALMA</item>
+      </line>
+      <line>
+        <item>La Matanza de Acentejo</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>La Orotava</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>El Paso</item>
+        <item>TENERIFE</item>
+        <item>LA PALMA</item>
+      </line>
+      <line>
+        <item>Puerto de la Cruz</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Puntagorda</item>
+        <item>TENERIFE</item>
+        <item>LA PALMA</item>
+      </line>
+      <line>
+        <item>Puntallana</item>
+        <item>TENERIFE</item>
+        <item>LA PALMA</item>
+      </line>
+      <line>
+        <item>Los Realejos</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>El Rosario</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>San Andrés y Sauces</item>
+        <item>TENERIFE</item>
+        <item>LA PALMA</item>
+      </line>
+      <line>
+        <item>San Juan de la Rambla</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>San Miguel de Abona</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>San Sebastián de La Gomera</item>
+        <item>TENERIFE</item>
+        <item>LA GOMERA</item>
+      </line>
+      <line>
+        <item>Santa Cruz de La Palma</item>
+        <item>TENERIFE</item>
+        <item>LA PALMA</item>
+      </line>
+      <line>
+        <item>Santa Cruz de Tenerife</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Santa Úrsula</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Santiago del Teide</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>El Sauzal</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Los Silos</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Tacoronte</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>El Tanque</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Tazacorte</item>
+        <item>TENERIFE</item>
+        <item>LA PALMA</item>
+      </line>
+      <line>
+        <item>Tegueste</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Tijarafe</item>
+        <item>TENERIFE</item>
+        <item>LA PALMA</item>
+      </line>
+      <line>
+        <item>Valverde</item>
+        <item>TENERIFE</item>
+        <item>EL HIERRO</item>
+      </line>
+      <line>
+        <item>Valle Gran Rey</item>
+        <item>TENERIFE</item>
+        <item>LA GOMERA</item>
+      </line>
+      <line>
+        <item>Vallehermoso</item>
+        <item>TENERIFE</item>
+        <item>LA GOMERA</item>
+      </line>
+      <line>
+        <item>La Victoria de Acentejo</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Vilaflor de Chasna</item>
+        <item>TENERIFE</item>
+        <item>TENERIFE</item>
+      </line>
+      <line>
+        <item>Villa de Mazo</item>
+        <item>TENERIFE</item>
+        <item>LA PALMA</item>
+      </line>
+      <line>
+        <item>El Pinar de El Hierro</item>
+        <item>TENERIFE</item>
+        <item>EL HIERRO</item>
+      </line>
+    </data>
+    <fields>
+      <field>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+        <name>municipio</name>
+        <type>String</type>
+      </field>
+      <field>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+        <name>provincia</name>
+        <type>String</type>
+      </field>
+      <field>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+        <name>isla</name>
+        <type>String</type>
+      </field>
+    </fields>
+    <attributes/>
+    <GUI>
+      <xloc>96</xloc>
+      <yloc>352</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Group by</name>
+    <type>GroupBy</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <add_linenr>N</add_linenr>
+    <all_rows>N</all_rows>
+    <directory>${java.io.tmpdir}</directory>
+    <fields>
+      <field>
+        <aggregate>maximo</aggregate>
+        <subject>fila</subject>
+        <type>MAX</type>
+      </field>
+    </fields>
+    <give_back_row>N</give_back_row>
+    <group>
+</group>
+    <ignore_aggregate>N</ignore_aggregate>
+    <linenr_fieldname>fila</linenr_fieldname>
+    <prefix>grp</prefix>
+    <attributes/>
+    <GUI>
+      <xloc>1328</xloc>
+      <yloc>64</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Municipios</name>
+    <type>TableOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <commit>1000</commit>
+    <connection>datos</connection>
+    <fields>
+      <field>
+        <column_name>municipio</column_name>
+        <stream_name>municipio</stream_name>
+      </field>
+      <field>
+        <column_name>provincia</column_name>
+        <stream_name>provincia</stream_name>
+      </field>
+      <field>
+        <column_name>isla</column_name>
+        <stream_name>isla</stream_name>
+      </field>
+    </fields>
+    <ignore_errors>N</ignore_errors>
+    <only_when_have_rows>Y</only_when_have_rows>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <return_keys>N</return_keys>
+    <schema>${SCHEMA}</schema>
+    <specify_fields>Y</specify_fields>
+    <table>municipios</table>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_in_table>Y</tablename_in_table>
+    <truncate>Y</truncate>
+    <use_batch>Y</use_batch>
+    <attributes/>
+    <GUI>
+      <xloc>240</xloc>
+      <yloc>352</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Normaliza DNIs</name>
+    <type>StringOperations</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <field>
+        <in_stream_name>nif_dni</in_stream_name>
+        <out_stream_name/>
+        <trim_type>both</trim_type>
+        <lower_upper>upper</lower_upper>
+        <padding_type>none</padding_type>
+        <pad_char/>
+        <pad_len/>
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+      </field>
+    </fields>
+    <attributes/>
+    <GUI>
+      <xloc>624</xloc>
+      <yloc>64</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Select values</name>
+    <type>SelectValues</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <meta>
+        <date_format_lenient>N</date_format_lenient>
+        <length>-2</length>
+        <lenient_string_to_number>N</lenient_string_to_number>
+        <name>cadenaHotelera</name>
+        <precision>-2</precision>
+        <rename>cadenaHotelera</rename>
+        <roundingType>half_even</roundingType>
+        <storage_type/>
+        <type>Boolean</type>
+      </meta>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <attributes/>
+    <GUI>
+      <xloc>800</xloc>
+      <yloc>64</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Set NUM_FILAS_CSV</name>
+    <type>SetVariable</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <field>
+        <default_value>0</default_value>
+        <field_name>maximo</field_name>
+        <variable_name>NUM_FILAS_CSV</variable_name>
+        <variable_type>ROOT_WORKFLOW</variable_type>
+      </field>
+    </fields>
+    <use_formatting>Y</use_formatting>
+    <attributes/>
+    <GUI>
+      <xloc>1472</xloc>
+      <yloc>64</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Set field value to a constant</name>
+    <type>SetValueConstant</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <usevar>N</usevar>
+    <fields>
+      <field>
+        <name>cadenaHotelera</name>
+        <value>Y</value>
+        <mask/>
+        <set_empty_string>N</set_empty_string>
+      </field>
+    </fields>
+    <attributes/>
+    <GUI>
+      <xloc>432</xloc>
+      <yloc>64</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Strings cut</name>
+    <type>StringCut</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>50</cut_to>
+        <in_stream_name>n_codificacionRegistral</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>50</cut_to>
+        <in_stream_name>fechainscripcion</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>50</cut_to>
+        <in_stream_name>numero_Inscripcion</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>50</cut_to>
+        <in_stream_name>fechaAlta</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>50</cut_to>
+        <in_stream_name>fechaBaja</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>50</cut_to>
+        <in_stream_name>tipoEstablecimiento</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>50</cut_to>
+        <in_stream_name>nif_dni</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>120</cut_to>
+        <in_stream_name>razonSocial</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>50</cut_to>
+        <in_stream_name>nTitulares</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>50</cut_to>
+        <in_stream_name>porcentajeTitularidad</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>120</cut_to>
+        <in_stream_name>denominacion</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>50</cut_to>
+        <in_stream_name>cadenaHotelera</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>50</cut_to>
+        <in_stream_name>categoria</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>50</cut_to>
+        <in_stream_name>unidadesCategoria</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>50</cut_to>
+        <in_stream_name>totalPlazas</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>50</cut_to>
+        <in_stream_name>totalUnidadesAlojativas</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>50</cut_to>
+        <in_stream_name>periodoExplotacionAnual</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>120</cut_to>
+        <in_stream_name>direccionWeb</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>120</cut_to>
+        <in_stream_name>direccionEstablecimiento</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>50</cut_to>
+        <in_stream_name>municipio</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>50</cut_to>
+        <in_stream_name>codigopostal</in_stream_name>
+      </field>
+      <field>
+        <cut_from>0</cut_from>
+        <cut_to>50</cut_to>
+        <in_stream_name>provincia</in_stream_name>
+      </field>
+    </fields>
+    <attributes/>
+    <GUI>
+      <xloc>256</xloc>
+      <yloc>64</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Table output</name>
+    <type>TableOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <commit>10000</commit>
+    <connection>datos</connection>
+    <fields>
+      <field>
+        <column_name>n_codificacionRegistral</column_name>
+        <stream_name>n_codificacionRegistral</stream_name>
+      </field>
+      <field>
+        <column_name>fechainscripcion</column_name>
+        <stream_name>fechainscripcion2</stream_name>
+      </field>
+      <field>
+        <column_name>numero_Inscripcion</column_name>
+        <stream_name>numero_Inscripcion</stream_name>
+      </field>
+      <field>
+        <column_name>fechaAlta</column_name>
+        <stream_name>fechaAlta2</stream_name>
+      </field>
+      <field>
+        <column_name>fechaBaja</column_name>
+        <stream_name>fechaBaja2</stream_name>
+      </field>
+      <field>
+        <column_name>tipoEstablecimiento</column_name>
+        <stream_name>tipoEstablecimiento</stream_name>
+      </field>
+      <field>
+        <column_name>nif_dni</column_name>
+        <stream_name>nif_dni</stream_name>
+      </field>
+      <field>
+        <column_name>razonSocial</column_name>
+        <stream_name>razonSocial</stream_name>
+      </field>
+      <field>
+        <column_name>nTitulares</column_name>
+        <stream_name>nTitulares2</stream_name>
+      </field>
+      <field>
+        <column_name>porcentajeTitularidad</column_name>
+        <stream_name>porcentajeTitularidad2</stream_name>
+      </field>
+      <field>
+        <column_name>denominacion</column_name>
+        <stream_name>denominacion</stream_name>
+      </field>
+      <field>
+        <column_name>cadenaHotelera</column_name>
+        <stream_name>cadenaHotelera</stream_name>
+      </field>
+      <field>
+        <column_name>categoria</column_name>
+        <stream_name>categoria</stream_name>
+      </field>
+      <field>
+        <column_name>unidadesCategoria</column_name>
+        <stream_name>unidadesCategoria</stream_name>
+      </field>
+      <field>
+        <column_name>totalPlazas</column_name>
+        <stream_name>totalPlazas2</stream_name>
+      </field>
+      <field>
+        <column_name>totalUnidadesAlojativas</column_name>
+        <stream_name>totalUnidadesAlojativas2</stream_name>
+      </field>
+      <field>
+        <column_name>periodoExplotacionAnual</column_name>
+        <stream_name>periodoExplotacionAnual2</stream_name>
+      </field>
+      <field>
+        <column_name>direccionWeb</column_name>
+        <stream_name>direccionWeb</stream_name>
+      </field>
+      <field>
+        <column_name>direccionEstablecimiento</column_name>
+        <stream_name>direccionEstablecimiento</stream_name>
+      </field>
+      <field>
+        <column_name>municipio</column_name>
+        <stream_name>municipio</stream_name>
+      </field>
+      <field>
+        <column_name>codigopostal</column_name>
+        <stream_name>codigopostal</stream_name>
+      </field>
+      <field>
+        <column_name>provincia</column_name>
+        <stream_name>provincia</stream_name>
+      </field>
+    </fields>
+    <ignore_errors>N</ignore_errors>
+    <only_when_have_rows>Y</only_when_have_rows>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <return_keys>N</return_keys>
+    <schema>${SCHEMA}</schema>
+    <specify_fields>Y</specify_fields>
+    <table>${TABLE}</table>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_in_table>Y</tablename_in_table>
+    <truncate>Y</truncate>
+    <use_batch>Y</use_batch>
+    <attributes/>
+    <GUI>
+      <xloc>1184</xloc>
+      <yloc>64</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Table output ERRORES</name>
+    <type>TableOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <commit>1000</commit>
+    <connection>datos</connection>
+    <fields>
+      <field>
+        <column_name>err_num</column_name>
+        <stream_name>err_num</stream_name>
+      </field>
+      <field>
+        <column_name>err_desc</column_name>
+        <stream_name>err_desc</stream_name>
+      </field>
+      <field>
+        <column_name>err_fieldname</column_name>
+        <stream_name>err_fieldname</stream_name>
+      </field>
+      <field>
+        <column_name>err_code</column_name>
+        <stream_name>err_code</stream_name>
+      </field>
+      <field>
+        <column_name>n_codificacionRegistral</column_name>
+        <stream_name>n_codificacionRegistral</stream_name>
+      </field>
+      <field>
+        <column_name>fechainscripcion</column_name>
+        <stream_name>fechainscripcion</stream_name>
+      </field>
+      <field>
+        <column_name>numero_Inscripcion</column_name>
+        <stream_name>numero_Inscripcion</stream_name>
+      </field>
+      <field>
+        <column_name>fechaAlta</column_name>
+        <stream_name>fechaAlta</stream_name>
+      </field>
+      <field>
+        <column_name>fechaBaja</column_name>
+        <stream_name>fechaBaja</stream_name>
+      </field>
+      <field>
+        <column_name>tipoEstablecimiento</column_name>
+        <stream_name>tipoEstablecimiento</stream_name>
+      </field>
+      <field>
+        <column_name>nif_dni</column_name>
+        <stream_name>nif_dni</stream_name>
+      </field>
+      <field>
+        <column_name>razonSocial</column_name>
+        <stream_name>razonSocial</stream_name>
+      </field>
+      <field>
+        <column_name>nTitulares</column_name>
+        <stream_name>nTitulares</stream_name>
+      </field>
+      <field>
+        <column_name>porcentajeTitularidad</column_name>
+        <stream_name>porcentajeTitularidad</stream_name>
+      </field>
+      <field>
+        <column_name>denominacion</column_name>
+        <stream_name>denominacion</stream_name>
+      </field>
+      <field>
+        <column_name>cadenaHotelera</column_name>
+        <stream_name>cadenaHotelera</stream_name>
+      </field>
+      <field>
+        <column_name>categoria</column_name>
+        <stream_name>categoria</stream_name>
+      </field>
+      <field>
+        <column_name>unidadesCategoria</column_name>
+        <stream_name>unidadesCategoria</stream_name>
+      </field>
+      <field>
+        <column_name>totalPlazas</column_name>
+        <stream_name>totalPlazas</stream_name>
+      </field>
+      <field>
+        <column_name>totalUnidadesAlojativas</column_name>
+        <stream_name>totalUnidadesAlojativas</stream_name>
+      </field>
+      <field>
+        <column_name>periodoExplotacionAnual</column_name>
+        <stream_name>periodoExplotacionAnual</stream_name>
+      </field>
+      <field>
+        <column_name>direccionWeb</column_name>
+        <stream_name>direccionWeb</stream_name>
+      </field>
+      <field>
+        <column_name>direccionEstablecimiento</column_name>
+        <stream_name>direccionEstablecimiento</stream_name>
+      </field>
+      <field>
+        <column_name>municipio</column_name>
+        <stream_name>municipio</stream_name>
+      </field>
+      <field>
+        <column_name>codigopostal</column_name>
+        <stream_name>codigopostal</stream_name>
+      </field>
+      <field>
+        <column_name>provincia</column_name>
+        <stream_name>provincia</stream_name>
+      </field>
+    </fields>
+    <ignore_errors>N</ignore_errors>
+    <only_when_have_rows>Y</only_when_have_rows>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <return_keys>N</return_keys>
+    <schema>${SCHEMA}</schema>
+    <specify_fields>Y</specify_fields>
+    <table>${TABLE}_ERRORES</table>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_in_table>Y</tablename_in_table>
+    <truncate>N</truncate>
+    <use_batch>Y</use_batch>
+    <attributes/>
+    <GUI>
+      <xloc>96</xloc>
+      <yloc>176</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Table output ERRORES 2</name>
+    <type>TableOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <commit>1000</commit>
+    <connection>datos</connection>
+    <fields>
+      <field>
+        <column_name>err_num</column_name>
+        <stream_name>err_num</stream_name>
+      </field>
+      <field>
+        <column_name>err_desc</column_name>
+        <stream_name>err_desc</stream_name>
+      </field>
+      <field>
+        <column_name>err_fieldname</column_name>
+        <stream_name>err_fieldname</stream_name>
+      </field>
+      <field>
+        <column_name>err_code</column_name>
+        <stream_name>err_code</stream_name>
+      </field>
+      <field>
+        <column_name>n_codificacionRegistral</column_name>
+        <stream_name>n_codificacionRegistral</stream_name>
+      </field>
+      <field>
+        <column_name>fechainscripcion</column_name>
+        <stream_name>fechainscripcion</stream_name>
+      </field>
+      <field>
+        <column_name>numero_Inscripcion</column_name>
+        <stream_name>numero_Inscripcion</stream_name>
+      </field>
+      <field>
+        <column_name>fechaAlta</column_name>
+        <stream_name>fechaAlta</stream_name>
+      </field>
+      <field>
+        <column_name>fechaBaja</column_name>
+        <stream_name>fechaBaja</stream_name>
+      </field>
+      <field>
+        <column_name>tipoEstablecimiento</column_name>
+        <stream_name>tipoEstablecimiento</stream_name>
+      </field>
+      <field>
+        <column_name>nif_dni</column_name>
+        <stream_name>nif_dni</stream_name>
+      </field>
+      <field>
+        <column_name>razonSocial</column_name>
+        <stream_name>razonSocial</stream_name>
+      </field>
+      <field>
+        <column_name>nTitulares</column_name>
+        <stream_name>nTitulares</stream_name>
+      </field>
+      <field>
+        <column_name>porcentajeTitularidad</column_name>
+        <stream_name>porcentajeTitularidad</stream_name>
+      </field>
+      <field>
+        <column_name>denominacion</column_name>
+        <stream_name>denominacion</stream_name>
+      </field>
+      <field>
+        <column_name>cadenaHotelera</column_name>
+        <stream_name>cadenaHotelera</stream_name>
+      </field>
+      <field>
+        <column_name>categoria</column_name>
+        <stream_name>categoria</stream_name>
+      </field>
+      <field>
+        <column_name>unidadesCategoria</column_name>
+        <stream_name>unidadesCategoria</stream_name>
+      </field>
+      <field>
+        <column_name>totalPlazas</column_name>
+        <stream_name>totalPlazas</stream_name>
+      </field>
+      <field>
+        <column_name>totalUnidadesAlojativas</column_name>
+        <stream_name>totalUnidadesAlojativas</stream_name>
+      </field>
+      <field>
+        <column_name>periodoExplotacionAnual</column_name>
+        <stream_name>periodoExplotacionAnual</stream_name>
+      </field>
+      <field>
+        <column_name>direccionWeb</column_name>
+        <stream_name>direccionWeb</stream_name>
+      </field>
+      <field>
+        <column_name>direccionEstablecimiento</column_name>
+        <stream_name>direccionEstablecimiento</stream_name>
+      </field>
+      <field>
+        <column_name>municipio</column_name>
+        <stream_name>municipio</stream_name>
+      </field>
+      <field>
+        <column_name>codigopostal</column_name>
+        <stream_name>codigopostal</stream_name>
+      </field>
+      <field>
+        <column_name>provincia</column_name>
+        <stream_name>provincia</stream_name>
+      </field>
+    </fields>
+    <ignore_errors>N</ignore_errors>
+    <only_when_have_rows>Y</only_when_have_rows>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <return_keys>N</return_keys>
+    <schema>${SCHEMA}</schema>
+    <specify_fields>Y</specify_fields>
+    <table>${TABLE}_ERRORES</table>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_in_table>Y</tablename_in_table>
+    <truncate>N</truncate>
+    <use_batch>Y</use_batch>
+    <attributes/>
+    <GUI>
+      <xloc>800</xloc>
+      <yloc>176</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Table output ERRORES 3</name>
+    <type>TableOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <commit>1000</commit>
+    <connection>datos</connection>
+    <fields>
+      <field>
+        <column_name>err_num</column_name>
+        <stream_name>err_num</stream_name>
+      </field>
+      <field>
+        <column_name>err_desc</column_name>
+        <stream_name>err_desc</stream_name>
+      </field>
+      <field>
+        <column_name>err_fieldname</column_name>
+        <stream_name>err_fieldname</stream_name>
+      </field>
+      <field>
+        <column_name>err_code</column_name>
+        <stream_name>err_code</stream_name>
+      </field>
+      <field>
+        <column_name>n_codificacionRegistral</column_name>
+        <stream_name>n_codificacionRegistral</stream_name>
+      </field>
+      <field>
+        <column_name>fechainscripcion</column_name>
+        <stream_name>fechainscripcion</stream_name>
+      </field>
+      <field>
+        <column_name>numero_Inscripcion</column_name>
+        <stream_name>numero_Inscripcion</stream_name>
+      </field>
+      <field>
+        <column_name>fechaAlta</column_name>
+        <stream_name>fechaAlta</stream_name>
+      </field>
+      <field>
+        <column_name>fechaBaja</column_name>
+        <stream_name>fechaBaja</stream_name>
+      </field>
+      <field>
+        <column_name>tipoEstablecimiento</column_name>
+        <stream_name>tipoEstablecimiento</stream_name>
+      </field>
+      <field>
+        <column_name>nif_dni</column_name>
+        <stream_name>nif_dni</stream_name>
+      </field>
+      <field>
+        <column_name>razonSocial</column_name>
+        <stream_name>razonSocial</stream_name>
+      </field>
+      <field>
+        <column_name>nTitulares</column_name>
+        <stream_name>nTitulares</stream_name>
+      </field>
+      <field>
+        <column_name>porcentajeTitularidad</column_name>
+        <stream_name>porcentajeTitularidad</stream_name>
+      </field>
+      <field>
+        <column_name>denominacion</column_name>
+        <stream_name>denominacion</stream_name>
+      </field>
+      <field>
+        <column_name>cadenaHotelera</column_name>
+        <stream_name>cadenaHotelera</stream_name>
+      </field>
+      <field>
+        <column_name>categoria</column_name>
+        <stream_name>categoria</stream_name>
+      </field>
+      <field>
+        <column_name>unidadesCategoria</column_name>
+        <stream_name>unidadesCategoria</stream_name>
+      </field>
+      <field>
+        <column_name>totalPlazas</column_name>
+        <stream_name>totalPlazas</stream_name>
+      </field>
+      <field>
+        <column_name>totalUnidadesAlojativas</column_name>
+        <stream_name>totalUnidadesAlojativas</stream_name>
+      </field>
+      <field>
+        <column_name>periodoExplotacionAnual</column_name>
+        <stream_name>periodoExplotacionAnual</stream_name>
+      </field>
+      <field>
+        <column_name>direccionWeb</column_name>
+        <stream_name>direccionWeb</stream_name>
+      </field>
+      <field>
+        <column_name>direccionEstablecimiento</column_name>
+        <stream_name>direccionEstablecimiento</stream_name>
+      </field>
+      <field>
+        <column_name>municipio</column_name>
+        <stream_name>municipio</stream_name>
+      </field>
+      <field>
+        <column_name>codigopostal</column_name>
+        <stream_name>codigopostal</stream_name>
+      </field>
+      <field>
+        <column_name>provincia</column_name>
+        <stream_name>provincia</stream_name>
+      </field>
+    </fields>
+    <ignore_errors>N</ignore_errors>
+    <only_when_have_rows>Y</only_when_have_rows>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <return_keys>N</return_keys>
+    <schema>${SCHEMA}</schema>
+    <specify_fields>Y</specify_fields>
+    <table>${TABLE}_ERRORES</table>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_in_table>Y</tablename_in_table>
+    <truncate>N</truncate>
+    <use_batch>Y</use_batch>
+    <attributes/>
+    <GUI>
+      <xloc>1008</xloc>
+      <yloc>176</yloc>
+    </GUI>
+  </transform>
+  <transform_error_handling>
+    <error>
+      <source_transform>CSV file input</source_transform>
+      <target_transform>Table output ERRORES</target_transform>
+      <is_enabled>Y</is_enabled>
+      <nr_valuename>err_num</nr_valuename>
+      <descriptions_valuename>err_desc</descriptions_valuename>
+      <fields_valuename>err_fieldname</fields_valuename>
+      <codes_valuename>err_code</codes_valuename>
+      <max_errors/>
+      <max_pct_errors/>
+      <min_pct_rows/>
+    </error>
+    <error>
+      <source_transform>Check and Convert</source_transform>
+      <target_transform>Table output ERRORES 3</target_transform>
+      <is_enabled>Y</is_enabled>
+      <nr_valuename>err_num</nr_valuename>
+      <descriptions_valuename>err_desc</descriptions_valuename>
+      <fields_valuename>err_fieldname</fields_valuename>
+      <codes_valuename>err_code</codes_valuename>
+      <max_errors/>
+      <max_pct_errors/>
+      <min_pct_rows/>
+    </error>
+    <error>
+      <source_transform>Select values</source_transform>
+      <target_transform>Table output ERRORES 2</target_transform>
+      <is_enabled>Y</is_enabled>
+      <nr_valuename>err_num</nr_valuename>
+      <descriptions_valuename>err_desc</descriptions_valuename>
+      <fields_valuename>err_fieldname</fields_valuename>
+      <codes_valuename>err_code</codes_valuename>
+      <max_errors/>
+      <max_pct_errors/>
+      <min_pct_rows/>
+    </error>
+  </transform_error_handling>
+  <attributes/>
+</pipeline>
